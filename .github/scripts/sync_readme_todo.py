@@ -53,7 +53,11 @@ def changed_python_files() -> list[str]:
         cwd=ROOT,
         text=True,
     )
-    return sorted(line for line in output.splitlines() if line.endswith(".py"))
+    return sorted(
+        line
+        for line in output.splitlines()
+        if line.endswith(".py") and not line.startswith(".github/")
+    )
 
 
 def code_todos(relative_path: str) -> list[tuple[int, str]]:
