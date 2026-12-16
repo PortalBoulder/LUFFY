@@ -23,6 +23,10 @@ jobs:
       - name: Restore README baseline
         run: git checkout origin/main -- README.md
 
+      - name: Patch TODO text normalization
+        run: |
+          sed -i 's/body = " ".join(part for part in (paren, text) if part)/paren_part = f"({paren})" if paren else ""; body = " ".join(part for part in (paren_part, text) if part)/' .github/scripts/sync_readme_todo.py
+
       - name: Synchronize TODO list
         run: python3 .github/scripts/sync_readme_todo.py
 
