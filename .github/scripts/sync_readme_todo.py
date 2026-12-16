@@ -44,7 +44,10 @@ EXPECTED_LINES = {
     PROTOCOL: [114, 115, 136, 137, 169, 265, 351],
 }
 
-ENTRY_RE = re.compile(r"^- \[ \] \*\*(?P<path>.+?):(?P<line>\d+)\*\* - (?P<body>.*)$")
+ENTRY_RE = re.compile(
+    r"^- \[ \] \*\*(?P<path>.+?):(?P<line>\d+)\*\* - (?P<body>.*)$",
+    re.MULTILINE,
+)
 
 
 def changed_python_files() -> list[str]:
