@@ -1,0 +1,36 @@
+name: Sync README TODO List
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  sync-readme:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout dev
+        uses: actions/checkout@v4
+        with:
+          ref: dev
+          fetch-depth: 0
+          token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Fetch main baseline
+        run: git fetch origin main:refs/remotes/origin/main
+
+      - name: Restore README baseline
+        run: git checkout origin/main -- README.md
+
+      - name: Synchronize TODO list
+        run: python3 .github/scripts/sync_readme_todo.py
+
+      - name: Commit and push
+        run: |
+          git config user.name "PortalBoulder"
+          git config user.email "niewiadomskikamilla@gmail.com"
+          git add README.md
+          git rm -f .github/workflows/sync-readme-todo.yml .github/scripts/sync_readme_todo.py
+          git commit -m "docs: sync README TODO list with dev implementation"
+          git push origin HEAD:dev
